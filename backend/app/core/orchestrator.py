@@ -15,8 +15,8 @@ logger = logging.getLogger(__name__)
 class ResearchOrchestrator:
     """Orchestrates the full research pipeline."""
 
-    def __init__(self):
-        self.data_aggregator = DataAggregator()
+    def __init__(self, hybrid_data_service):
+        self.data_aggregator = DataAggregator(hybrid_data_service)
         self.llm = LLMService()
 
         # Initialize agents

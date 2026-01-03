@@ -1,15 +1,31 @@
-import yfinance as yf
 from datetime import datetime
 from app.models.schemas.data_input import PriceDataSchema, PriceDataPoint
+import pandas as pd
 
 
 class PriceCollector:
-    """Collects price data from Yahoo Finance."""
+    """Transforms pre-fetched price data into PriceDataSchema."""
 
-    async def collect(self, ticker: str, period: str = "1y") -> PriceDataSchema:
-        """Fetch price history and current metrics."""
-        stock = yf.Ticker(ticker)
-        hist = stock.history(period=period)
+    async def collect(self, ticker: str, yfinance_data: dict) -> PriceDataSchema:
+        """
+        Transform yfinance data into PriceDataSchema.
+
+        Args:
+            ticker: Stock ticker symbol
+            yfinance_data: Pre-fetched data from YFinanceService containing 'history' dict
+
+        Returns:
+            PriceDataSchema with current price, price changes, and daily prices
+        """
+        # Reconstruct DataFrame from cached data
+        hist_data = yfinance_data['history']
+        if not hist_data:
+            raise ValueError(f"No price data found for {ticker}")
+
+        hist = pd.DataFrame(
+            hist_data['data'],
+            index=pd.to_datetime(hist_data['index'])
+        )
 
         if hist.empty:
             raise ValueError(f"No price data found for {ticker}")

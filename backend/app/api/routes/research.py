@@ -1,8 +1,9 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel
 import logging
 
 from app.core.orchestrator import ResearchOrchestrator
+from app.services.hybrid_data_service import HybridDataService
 
 router = APIRouter()
 logger = logging.getLogger(__name__)
@@ -22,14 +23,21 @@ class ResearchResponse(BaseModel):
 
 
 @router.post("/research/run", response_model=ResearchResponse)
-async def trigger_research(request: ResearchRequest):
+async def trigger_research(req: ResearchRequest, request: Request):
     """
     Manually trigger research on a specific ticker.
     Runs the full 6-agent pipeline and returns results.
+
+    Uses centralized YFinanceService with caching and rate limiting.
     """
     try:
-        orchestrator = ResearchOrchestrator()
-        result = await orchestrator.run_pipeline(request.ticker)
+        # Create hybrid service from app state
+        hybrid_service = HybridDataService(
+            yfinance_service=request.app.state.yfinance_service,
+            alphavantage_service=request.app.state.alphavantage_service
+        )
+        orchestrator = ResearchOrchestrator(hybrid_service)
+        result = await orchestrator.run_pipeline(req.ticker)
 
         if result["status"] == "failed":
             return ResearchResponse(

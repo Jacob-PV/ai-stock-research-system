@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+
+
+@layer base {
+  :root {
+    /* Background colors */
+    --background: 0 0% 100%; /* white */
+    --foreground: 222 47% 11%; /* slate-900 #0f172a */
+    --card: 0 0% 100%; /* white */
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Primary: Cobalt Blue */
+    --primary: 221 83% 53%; /* blue-600 #2563eb */
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary: Slate */
+    --secondary: 215 20% 65%; /* slate-400 */
+    --secondary-foreground: 222 47% 11%;
+
+    /* Muted */
+    --muted: 210 40% 96%; /* slate-50 */
+    --muted-foreground: 215 16% 47%; /* slate-500 */
+
+    /* Accent */
+    --accent: 210 40% 96%; /* slate-50 */
+    --accent-foreground: 222 47% 11%;
+
+    /* Destructive: Rose Red */
+    --destructive: 347 77% 50%; /* rose-600 #e11d48 */
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders and Inputs */
+    --border: 214 32% 91%; /* slate-200 #e2e8f0 */
+    --input: 214 32% 91%;
+    --ring: 221 83% 53%; /* blue-600 */
+
+    /* Chart colors */
+    --chart-1: 221 83% 53%; /* Primary Blue */
+    --chart-2: 160 84% 39%; /* Emerald Green */
+    --chart-3: 347 77% 50%; /* Rose Red */
+    --chart-4: 215 16% 47%; /* Slate Gray */
+    --chart-5: 32 95% 44%; /* Amber */
+
+    --radius: 0.75rem;
+  }
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
+}
+
+
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}

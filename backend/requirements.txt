@@ -9,6 +9,7 @@ pydantic-settings==2.1.0
 anthropic==0.8.1
 yfinance==0.2.35
 finnhub-python==2.4.19
+alpha-vantage==2.3.1
 redis==5.0.1
 httpx==0.26.0
 python-dotenv==1.0.0

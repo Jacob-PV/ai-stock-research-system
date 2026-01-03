@@ -1,13 +1,21 @@
-import yfinance as yf
 from app.models.schemas.data_input import FundamentalsSchema
 
 
 class FundamentalsCollector:
-    """Collects fundamental data from Yahoo Finance."""
+    """Transforms pre-fetched fundamental data into FundamentalsSchema."""
 
-    async def collect(self, ticker: str) -> FundamentalsSchema:
-        stock = yf.Ticker(ticker)
-        info = stock.info
+    async def collect(self, ticker: str, yfinance_data: dict) -> FundamentalsSchema:
+        """
+        Transform yfinance info into FundamentalsSchema.
+
+        Args:
+            ticker: Stock ticker symbol
+            yfinance_data: Pre-fetched data from YFinanceService containing 'info' dict
+
+        Returns:
+            FundamentalsSchema with all fundamental metrics
+        """
+        info = yfinance_data['info']
 
         # Sector average P/E (hardcoded for MVP, should be dynamic in production)
         sector_pes = {
